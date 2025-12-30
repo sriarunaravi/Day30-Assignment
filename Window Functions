@@ -1,0 +1,16 @@
+create database Shipping;
+use Shipping;
+create table Shipping_Table(
+Product_Name varchar(50) not null,
+Category varchar(100) not null,
+Price float 
+);
+insert into Shipping_Table values('Laptop','Electronics',50000),('Churidhar','Clothing',5000),('Storage Container','Kitchen Appliances',2000),('Iphone','Electronics',100000),('Spoons','Kitchen Appliances',1000),('Frocks','Clothing',2000),('Jeans','Clothing',700),('T-shirt','Clothing',5000),('Slippers','FootWear',1000),('Cleaning Towel','Kitchen Appliances',900),('Earpods','Electronics',900),('Fridge','Electronics',40000),('Fridge Storage Container','Kitchen Appliances',1000),('Shoes','Footwear',500),('Washing Machine','Electronics',50000);
+select*from Shipping_Table;
+use Shipping;
+select Product_Name,Category,Price, avg(Price) over(partition by Category order by Category) as Avg_Of_Price from Shipping_Table; 
+select Product_Name,Category,Price, sum(Price) over(partition by Category order by Category) as Sum_Of_Price from Shipping_Table; 
+select Product_Name,Category,Price, min(Price) over(partition by Category order by Category) as Min_Of_Price from Shipping_Table; 
+select Product_Name,Category,Price, max(Price) over(partition by Category order by Category) as Max_Of_Price from Shipping_Table; 
+select Product_Name,Category,Price, count(Price) over(partition by Category order by Category) as Count_Of_Price from Shipping_Table; 
+select Product_Name,Category,Price,rank() over(partition by Category order by Price) as Rank_Of_Price from Shipping_Table; 
